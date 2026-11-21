@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankSight | Banking Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if user %}
+
+<!-- ================= DASHBOARD ================= -->
+
+<header class="navbar">
+    <div class="logo">Bank<span>Sight</span></div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#offers">Our Offers</a>
+        <a href="#prediction">ML Prediction</a>
+        <a href="#enquiry">Enquiry</a>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container" id="dashboard">
+
+    <section class="welcome">
+        <div>
+            <p class="small-heading">CUSTOMER DASHBOARD</p>
+            <h1>Welcome, {{ user.name }}!</h1>
+            <p>Welcome to BankSight. Explore our banking products and services.</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-icon">👤</div>
+            <h3>{{ user.name }}</h3>
+            <p>{{ user.email }}</p>
+            <span class="status">Demo Customer</span>
+        </div>
+    </section>
+
+    <!-- CUSTOMER DETAILS -->
+
+    <section class="section">
+        <h2>Your Profile</h2>
+
+        <div class="details-card">
+            <div>
+                <span>Customer Name</span>
+                <strong>{{ user.name }}</strong>
+            </div>
+
+            <div>
+                <span>Email Address</span>
+                <strong>{{ user.email }}</strong>
+            </div>
+
+            <div>
+                <span>Account Type</span>
+                <strong>BankSight Demo Account</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANKING OFFERS -->
+
+    <section class="section" id="offers">
+        <div class="section-heading">
+            <div>
+                <p class="small-heading">BANKING PRODUCTS</p>
+                <h2>Explore Our Offers</h2>
+            </div>
+            <p>Choose a product to submit an enquiry.</p>
+        </div>
+
+        <div class="offer-grid">
+
+            <div class="offer-card">
+                <div class="offer-icon">🏦</div>
+                <h3>Term Deposit</h3>
+                <p>Explore fixed-term savings options and learn about potential returns.</p>
+                <button onclick="selectOffer('Term Deposit')">Know More</button>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">💳</div>
+                <h3>Personal Loan</h3>
+                <p>Explore personal loan information and available features.</p>
+                <button onclick="selectOffer('Personal Loan')">Know More</button>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🪙</div>
+                <h3>Gold Loan</h3>
+                <p>Learn about loan products secured against eligible gold items.</p>
+                <button onclick="selectOffer('Gold Loan')">Know More</button>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">🥈</div>
+                <h3>Silver Loan</h3>
+                <p>Explore the demonstration silver-backed loan offering.</p>
+                <button onclick="selectOffer('Silver Loan')">Know More</button>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">💎</div>
+                <h3>Diamond Loan</h3>
+                <p>View information about the demonstration diamond-backed loan product.</p>
+                <button onclick="selectOffer('Diamond Loan')">Know More</button>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-icon">💍</div>
+                <h3>Precious Ornament Loan</h3>
+                <p>Explore information about eligible precious ornaments.</p>
+                <button onclick="selectOffer('Precious Ornament Loan')">Know More</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ML PREDICTION -->
+
+    <section class="section" id="prediction">
+        <div class="section-heading">
+            <div>
+                <p class="small-heading">MACHINE LEARNING</p>
+                <h2>Term Deposit Prediction</h2>
+            </div>
+            <span class="model-label">Random Forest Model</span>
+        </div>
+
+        <div class="prediction-card">
+            <p>
+                Enter sample customer information to see the model's
+                prediction about term-deposit subscription.
+            </p>
+
+            <form id="predictionForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" value="35" min="18" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job</label>
+                        <select name="job">
+                            <option>admin.</option>
+                            <option>blue-collar</option>
+                            <option>entrepreneur</option>
+                            <option>housemaid</option>
+                            <option>management</option>
+                            <option>retired</option>
+                            <option>self-employed</option>
+                            <option>services</option>
+                            <option>student</option>
+                            <option>technician</option>
+                            <option>unemployed</option>
+                            <option>unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Marital Status</label>
+                        <select name="marital">
+                            <option>married</option>
+                            <option>single</option>
+                            <option>divorced</option>
+                            <option>unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Education</label>
+                        <select name="education">
+                            <option>university.degree</option>
+                            <option>high.school</option>
+                            <option>basic.4y</option>
+                            <option>basic.6y</option>
+                            <option>basic.9y</option>
+                            <option>professional.course</option>
+                            <option>illiterate</option>
+                            <option>unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Credit Default</label>
+                        <select name="default">
+                            <option>no</option>
+                            <option>yes</option>
+                            <option>unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Housing Loan</label>
+                        <select name="housing">
+                            <option>yes</option>
+                            <option>no</option>
+                            <option>unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Personal Loan Status</label>
+                        <select name="loan">
+                            <option>no</option>
+                            <option>yes</option>
+                            <option>unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Type</label>
+                        <select name="contact">
+                            <option>cellular</option>
+                            <option>telephone</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Last Contact Month</label>
+                        <select name="month">
+                            <option>may</option>
+                            <option>jun</option>
+                            <option>jul</option>
+                            <option>aug</option>
+                            <option>oct</option>
+                            <option>nov</option>
+                            <option>dec</option>
+                            <option>mar</option>
+                            <option>apr</option>
+                            <option>sep</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Day of Week</label>
+                        <select name="day_of_week">
+                            <option>mon</option>
+                            <option>tue</option>
+                            <option>wed</option>
+                            <option>thu</option>
+                            <option>fri</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Campaign Contacts</label>
+                        <input type="number" name="campaign" value="2" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Days Since Previous Contact</label>
+                        <input type="number" name="pdays" value="999" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Previous Contacts</label>
+                        <input type="number" name="previous" value="0" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Previous Campaign Result</label>
+                        <select name="poutcome">
+                            <option>nonexistent</option>
+                            <option>failure</option>
+                            <option>success</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employment Variation Rate</label>
+                        <input type="number" step="any" name="emp.var.rate" value="-1.8">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Consumer Price Index</label>
+                        <input type="number" step="any" name="cons.price.idx" value="92.893">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Consumer Confidence Index</label>
+                        <input type="number" step="any" name="cons.conf.idx" value="-46.2">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Euribor 3 Month Rate</label>
+                        <input type="number" step="any" name="euribor3m" value="1.313">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of Employees</label>
+                        <input type="number" step="any" name="nr.employed" value="5099.1">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Predict Term Deposit Subscription
+                </button>
+
+            </form>
+
+            <div id="predictionResult" class="result-box" hidden></div>
+
+            <p class="disclaimer">
+                This is an educational machine-learning demonstration.
+                It is not a bank decision or a guarantee of subscription.
+            </p>
+        </div>
+    </section>
+
+    <!-- LOAN ENQUIRY -->
+
+    <section class="section" id="enquiry">
+        <p class="small-heading">CUSTOMER SUPPORT</p>
+        <h2>Interested in a Banking Product?</h2>
+
+        <div class="enquiry-card">
+            <p>Choose a product and submit a demo enquiry.</p>
+
+            <form action="{{ url_for('enquiry') }}" method="POST">
+
+                <div class="form-group">
+                    <label>Select Product</label>
+                    <select name="product" id="productSelect" required>
+                        <option value="">Choose a product</option>
+                        {% for offer in offers %}
+                        <option value="{{ offer }}">{{ offer }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Name</label>
+                    <input type="text" name="contact_name"
+                           value="{{ user.name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Demo Contact Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter a demo contact number"
+                           pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message"
+                              placeholder="Write your enquiry here..."></textarea>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Submit Enquiry
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ENQUIRY HISTORY -->
+
+    <section class="section">
+        <h2>Your Enquiry History</h2>
+
+        <div class="history-card">
+            {% if enquiries %}
+                {% for item in enquiries %}
+                    <div class="history-item">
+                        <div>
+                            <strong>{{ item.product }}</strong>
+                            <p>{{ item.message }}</p>
+                            <small>{{ item.created_at }}</small>
+                        </div>
+                        <span class="status">Submitted</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>You have not submitted any enquiries yet.</p>
+            {% endif %}
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>BankSight</h3>
+    <p>Smart Banking. Smarter Insights.</p>
+    <p>Student Project Demonstration — Not a real banking service.</p>
+</footer>
+
+{% else %}
+
+<!-- ================= LOGIN / REGISTER ================= -->
+
+<div class="auth-page">
+
+    <div class="auth-brand">
+        <div class="logo">Bank<span>Sight</span></div>
+
+        <h1>Banking Insights Made Smarter.</h1>
+
+        <p>
+            Explore banking products and experience machine-learning
+            based term-deposit predictions through our student project.
+        </p>
+
+        <div class="auth-features">
+            <div>✓ Customer Dashboard</div>
+            <div>✓ Banking Product Information</div>
+            <div>✓ Machine Learning Predictions</div>
+            <div>✓ Product Enquiry System</div>
+        </div>
+    </div>
+
+    <div class="auth-card">
+
+        <div class="auth-tabs">
+            <button type="button" id="loginTab"
+                    class="tab active" onclick="showForm('login')">
+                Login
+            </button>
+
+            <button type="button" id="registerTab"
+                    class="tab" onclick="showForm('register')">
+                Register
+            </button>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm" action="{{ url_for('login') }}" method="POST">
+            <h2>Welcome Back</h2>
+            <p class="muted">Login to access your BankSight dashboard.</p>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Login to BankSight
+            </button>
+
+            <p class="switch-text">
+                New customer?
+                <a href="#" onclick="showForm('register'); return false;">
+                    Create an account
+                </a>
+            </p>
+        </form>
+
+        <!-- REGISTER FORM -->
+
+        <form id="registerForm" action="{{ url_for('register') }}"
+              method="POST" hidden>
+            <h2>Create Account</h2>
+            <p class="muted">Register for the BankSight demonstration.</p>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" name="password"
+                       placeholder="Minimum 8 characters"
+                       minlength="8" required>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Create Account
+            </button>
+
+            <p class="switch-text">
+                Already registered?
+                <a href="#" onclick="showForm('login'); return false;">
+                    Login here
+                </a>
+            </p>
+        </form>
+
+        <p class="disclaimer">
+            Use demo details only. Do not enter real banking passwords,
+            OTPs, card numbers or account information.
+        </p>
+
+    </div>
+</div>
+
+{% endif %}
+
+<script>
+    function showForm(type) {
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        const loginTab = document.getElementById("loginTab");
+        const registerTab = document.getElementById("registerTab");
+
+        if (type === "register") {
+            loginForm.hidden = true;
+            registerForm.hidden = false;
+
+            loginTab.classList.remove("active");
+            registerTab.classList.add("active");
+        } else {
+            registerForm.hidden = true;
+            loginForm.hidden = false;
+
+            registerTab.classList.remove("active");
+            loginTab.classList.add("active");
+        }
+    }
+
+    function selectOffer(product) {
+        document.getElementById("productSelect").value = product;
+
+        document.getElementById("enquiry").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    const predictionForm = document.getElementById("predictionForm");
+
+    if (predictionForm) {
+        predictionForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(predictionForm);
+            const customer = {};
+
+            formData.forEach((value, key) => {
+                customer[key] = value;
+            });
+
+            const resultBox = document.getElementById("predictionResult");
+
+            resultBox.hidden = false;
+            resultBox.innerHTML = "Processing prediction...";
+
+            try {
+                const response = await fetch("{{ url_for('predict') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(customer)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Prediction failed");
+                }
+
+                resultBox.innerHTML = `
+                    <h3>Prediction Result</h3>
+                    <p>Predicted Subscription: <strong>${result.prediction}</strong></p>
+                    <p>Yes Probability: <strong>${result.yes_probability}%</strong></p>
+                    <p>No Probability: <strong>${result.no_probability}%</strong></p>
+                `;
+
+            } catch (error) {
+                resultBox.innerHTML =
+                    "<p>Unable to get prediction: " + error.message + "</p>";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

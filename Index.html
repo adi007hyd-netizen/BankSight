@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BankSight | Smart Banking Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263449;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* LOGIN AND REGISTRATION */
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #071d49, #1765a5);
+        }
+
+        .auth-container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px #0003;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo h1 {
+            color: #12569a;
+            font-size: 36px;
+        }
+
+        .logo p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            width: 50%;
+            padding: 12px;
+            border: none;
+            background: #e9eff7;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .tab.active {
+            background: #12569a;
+            color: white;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 10px;
+        }
+
+        .auth-container label,
+        .form-card label {
+            display: block;
+            margin: 13px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e1;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #1765a5;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 13px;
+            background: #12569a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .main-btn:hover {
+            background: #073b72;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .notice {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .small {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 20px;
+        }
+
+        /* DASHBOARD */
+
+        #dashboardPage {
+            display: none;
+        }
+
+        .navbar {
+            background: #082c59;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            font-size: 27px;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            color: #8bd4ff;
+        }
+
+        .logout-btn {
+            background: #e3a52e;
+            padding: 10px 17px;
+            border-radius: 6px;
+            color: #14243a !important;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 45px 6%;
+            scroll-margin-top: 20px;
+        }
+
+        section h2 {
+            color: #103e70;
+            margin-bottom: 12px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #0b3d78, #1879b8);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .profile-card {
+            background: white;
+            color: #263449;
+            padding: 22px;
+            border-radius: 12px;
+            min-width: 260px;
+            line-height: 1.9;
+        }
+
+        .profile-card h3 {
+            color: #12569a;
+        }
+
+        /* BANKING OFFERS */
+
+        .offers-section {
+            text-align: center;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+        .offer-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000012;
+            transition: 0.3s;
+        }
+        .offer-card:hover {
+            transform: translateY(-5px);
+        }
+        .offer-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .offer-card h3 {
+            color: #12569a;
+            margin-bottom: 12px;
+        }
+        .offer-card p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 65px;
+        }
+        .offer-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            background: #12569a;
+            color: white;
+            text-decoration: none;
+        }
+        /* ML PREDICTION */
+        .prediction-section {
+            background: #eaf1f9;
+        }
+        .prediction-card,
+        .form-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            max-width: 1050px;
+            margin: 25px auto 0;
+            box-shadow: 0 3px 15px #00000010;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .result-box {
+            background: #e9f4ff;
+            padding: 20px;
+            border-radius: 9px;
+            margin-top: 20px;
+            line-height: 2;
+        }
+        /* ENQUIRY */
+        .enquiry-section {
+            background: white;
+        }
+        .form-card {
+            max-width: 650px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        /* HISTORY */
+        .history-section {
+            background: #f4f7fb;
+        }
+        .history-table {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 550px;
+        }
+        th, td {
+            border: 1px solid #dce3ed;
+            padding: 13px;
+            text-align: left;
+        }
+        th {
+            background: #12569a;
+            color: white;
+        }
+        /* FOOTER */
+        footer {
+            background: #082c59;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            line-height: 2;
+        }
+        @media(max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .navbar nav {
+                justify-content: center;
+            }
+            .welcome {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .profile-card {
+                width: 100%;
+            }
+            .auth-container {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- ================================= -->
+<!-- LOGIN AND REGISTRATION PAGE -->
+<!-- ================================= -->
+<div class="auth-page" id="authPage">
+    <div class="auth-container">
+        <div class="logo">
+            <h1>BankSight</h1>
+            <p>Smart Banking. Smarter Decisions.</p>
+        </div>
+        <!-- Flask notifications -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="notice {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+        <div class="tabs">
+            <button type="button"
+                    class="tab active"
+                    onclick="showForm('login')">
+                Login
+            </button>
+            <button type="button"
+                    class="tab"
+                    onclick="showForm('register')">
+                Register
+            </button>
+        </div>
+        <!-- LOGIN -->
+        <form id="loginForm"
+              action="{{ url_for('login') }}"
+              method="POST">
+            <h2>Welcome Back!</h2>
+            <p>Login to access your dashboard.</p>
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+            <button type="submit" class="main-btn">
+                Login to BankSight
+            </button>
+        </form>
+        <!-- REGISTRATION -->
+        <form id="registerForm"
+              action="{{ url_for('register') }}"
+              method="POST"
+              class="hidden">
+            <h2>Create Your Account</h2>
+            <p>Register to become a BankSight customer.</p>
+            <label>Full Name</label>
+            <input type="text"
+                   name="name"
+                   placeholder="Enter your full name"
+                   required>
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+            <label>Create Password</label>
+            <input type="password"
+                   name="password"
+                   minlength="8"
+                   placeholder="Minimum 8 characters"
+                   required>
+            <button type="submit" class="main-btn">
+                Create Account
+            </button>
+        </form>
+        <p class="small">
+            BankSight © 2026<br>
+            Educational Banking Prototype
+        </p>
+    </div>
+</div>
+<!-- ================================= -->
+<!-- CUSTOMER DASHBOARD -->
+<!-- ================================= -->
+<div id="dashboardPage">
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <h2>BankSight</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#offers">Offers</a>
+            <a href="#prediction">ML Prediction</a>
+            <a href="#enquiry">Loan Enquiry</a>
+            <a href="#history">History</a>
+        </nav>
+        <a href="{{ url_for('logout') }}"
+           class="logout-btn">
+            Logout
+        </a>
+    </header>
+    <!-- WELCOME AND PROFILE -->
+    <section class="welcome" id="home">
+        <div>
+            <h1>Welcome, {{ user.name }}!</h1>
+            <p>
+                Your personalized banking dashboard.
+            </p>
+            <p>
+                Explore banking products and services
+                offered through BankSight.
+            </p>
+        </div>
+        <div class="profile-card">
+            <h3>Customer Profile</h3>
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Account:</strong> Demo Customer</p>
+            <p><strong>Platform:</strong> BankSight</p>
+        </div>
+    </section>
+    <!-- BANKING OFFERS -->
+    <section class="offers-section" id="offers">
+        <h2>Banking Advertisements & Offers</h2>
+        <p>
+            Explore our sample banking products.
+        </p>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">🏦</div>
+                <h3>Term Deposit</h3>
+                <p>
+                    Explore deposit plans and savings opportunities.
+                </p>
+                <a href="#prediction" class="offer-btn">
+                    Check Prediction
+                </a>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">💳</div>
+                <h3>Personal Loan</h3>
+                <p>
+                    Explore personal financing options.
+                </p>
+                <button class="offer-btn"
+                        onclick="selectOffer('Personal Loan')">
+                    Enquire Now
+                </button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🥇</div>
+                <h3>Gold Loan</h3>
+                <p>
+                    Explore financing against eligible gold ornaments.
+                </p>
+                <button class="offer-btn"
+                        onclick="selectOffer('Gold Loan')">
+                    Enquire Now
+                </button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🥈</div>
+                <h3>Silver Loan</h3>
+                <p>
+                    Explore our sample silver-backed loan offering.
+                </p>
+                <button class="offer-btn"
+                        onclick="selectOffer('Silver Loan')">
+                    Enquire Now
+                </button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">💎</div>
+                <h3>Diamond Loan</h3>
+                <p>
+                    Enquire about precious-stone financing.
+                </p>
+                <button class="offer-btn"
+                        onclick="selectOffer('Diamond Loan')">
+                    Enquire Now
+                </button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">💍</div>
+                <h3>Precious Ornament Loan</h3>
+                <p>
+                    Explore financing for eligible ornaments.
+                </p>
+                <button class="offer-btn"
+                        onclick="selectOffer('Precious Ornament Loan')">
+                    Enquire Now
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- MACHINE LEARNING PREDICTION -->
+    <section class="prediction-section" id="prediction">
+        <h2>BankSight ML Prediction</h2>
+        <p>
+            Random Forest model for Term Deposit Subscription Prediction.
+        </p>
+        <div class="prediction-card">
+            <h3>Enter Customer Information</h3>
+            <form id="predictionForm">
+                <div class="form-grid">
+                    <div>
+                        <label>Age</label>
+                        <input type="number" name="age"
+                               min="18" max="100" required>
+                    </div>
+                    <div>
+                        <label>Job</label>
+                        <select name="job">
+                            <option value="admin.">Admin</option>
+                            <option value="blue-collar">Blue Collar</option>
+                            <option value="entrepreneur">Entrepreneur</option>
+                            <option value="housemaid">Housemaid</option>
+                            <option value="management">Management</option>
+                            <option value="retired">Retired</option>
+                            <option value="self-employed">Self Employed</option>
+                            <option value="services">Services</option>
+                            <option value="student">Student</option>
+                            <option value="technician">Technician</option>
+                            <option value="unemployed">Unemployed</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Marital Status</label>
+                        <select name="marital">
+                            <option value="married">Married</option>
+                            <option value="single">Single</option>
+                            <option value="divorced">Divorced</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Education</label>
+                        <select name="education">
+                            <option value="university.degree">University Degree</option>
+                            <option value="high.school">High School</option>
+                            <option value="basic.9y">Basic 9Y</option>
+                            <option value="basic.6y">Basic 6Y</option>
+                            <option value="basic.4y">Basic 4Y</option>
+                            <option value="professional.course">Professional Course</option>
+                            <option value="illiterate">Illiterate</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Default</label>
+                        <select name="default">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Housing Loan</label>
+                        <select name="housing">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Personal Loan</label>
+                        <select name="loan">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Contact</label>
+                        <select name="contact">
+                            <option value="cellular">Cellular</option>
+                            <option value="telephone">Telephone</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Month</label>
+                        <select name="month">
+                            <option value="may">May</option>
+                            <option value="jun">June</option>
+                            <option value="jul">July</option>
+                            <option value="aug">August</option>
+                            <option value="sep">September</option>
+                            <option value="oct">October</option>
+                            <option value="nov">November</option>
+                            <option value="dec">December</option>
+                            <option value="mar">March</option>
+                            <option value="apr">April</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Day of Week</label>
+                        <select name="day_of_week">
+                            <option value="mon">Monday</option>
+                            <option value="tue">Tuesday</option>
+                            <option value="wed">Wednesday</option>
+                            <option value="thu">Thursday</option>
+                            <option value="fri">Friday</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Campaign</label>
+                        <input type="number" name="campaign"
+                               min="1" value="1" required>
+                    </div>
+                    <div>
+                        <label>Pdays</label>
+                        <input type="number" name="pdays"
+                               min="0" value="999" required>
+                    </div>
+                    <div>
+                        <label>Previous Contacts</label>
+                        <input type="number" name="previous"
+                               min="0" value="0" required>
+                    </div>
+                    <div>
+                        <label>Previous Outcome</label>
+                        <select name="poutcome">
+                            <option value="nonexistent">Nonexistent</option>
+                            <option value="failure">Failure</option>
+                            <option value="success">Success</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Employment Variation Rate</label>
+                        <input type="number" step="any"
+                               name="emp.var.rate" value="1.1" required>
+                    </div>
+                    <div>
+                        <label>Consumer Price Index</label>
+                        <input type="number" step="any"
+                               name="cons.price.idx" value="93.994" required>
+                    </div>
+                    <div>
+                        <label>Consumer Confidence Index</label>
+                        <input type="number" step="any"
+                               name="cons.conf.idx" value="-36.4" required>
+                    </div>
+                    <div>
+                        <label>Euribor 3 Month</label>
+                        <input type="number" step="any"
+                               name="euribor3m" value="4.857" required>
+                    </div>
+                    <div>
+                        <label>Number of Employees</label>
+                        <input type="number" step="any"
+                               name="nr.employed" value="5191" required>
+                    </div>
+                </div>
+                <button type="submit" class="main-btn">
+                    Predict Subscription
+                </button>
+            </form>
+            <div id="predictionResult"></div>
+        </div>
+    </section>
+    <!-- LOAN ENQUIRY FORM -->
+    <section class="enquiry-section" id="enquiry">
+        <h2>Loan Enquiry</h2>
+        <p>
+            Interested in any banking product?
+            Submit an enquiry.
+        </p>
+        <div class="form-card">
+            <form action="{{ url_for('enquiry') }}"
+                  method="POST">
+                <label>Select Product</label>
+                <select name="product"
+                        id="productSelect"
+                        required>
+                    <option value="">Choose a Product</option>
+                    {% for offer in offers %}
+                        <option value="{{ offer }}">
+                            {{ offer }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <label>Customer Name</label>
+                <input type="text"
+                       name="contact_name"
+                       value="{{ user.name }}"
+                       required>
+                <label>Contact Number (Demo)</label>
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter demo contact number"
+                       pattern="[0-9]{10}"
+                       required>
+                <label>Message</label>
+                <textarea name="message"
+                          placeholder="Enter your enquiry"></textarea>
+                <button type="submit" class="main-btn">
+                    Submit Enquiry
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- CUSTOMER ENQUIRY HISTORY -->
+    <section class="history-section" id="history">
+        <h2>My Enquiry History</h2>
+        {% if enquiries %}
+            <div class="history-table">
+                <table>
+                    <tr>
+                        <th>Product</th>
+                        <th>Customer</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                    </tr>
+                    {% for item in enquiries %}
+                    <tr>
+                        <td>{{ item.product }}</td>
+                        <td>{{ item.contact_name }}</td>
+                        <td>{{ item.message }}</td>
+                        <td>{{ item.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% else %}
+            <p>No enquiries submitted yet.</p>
+        {% endif %}
+    </section>
+    <!-- FOOTER -->
+    <footer>
+        <h2>BankSight</h2>
+        <p>Smart Banking. Smarter Decisions.</p>
+        <p>© 2026 BankSight Project</p>
+        <small>
+            Educational prototype. Predictions are estimates
+            and do not represent actual loan approval.
+        </small>
+    </footer>
+</div>
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+<script>
+    // Switch between login and registration
+    function showForm(type) {
+        const login = document.getElementById("loginForm");
+        const register = document.getElementById("registerForm");
+        const tabs = document.querySelectorAll(".tab");
+        if (type === "login") {
+            login.classList.remove("hidden");
+            register.classList.add("hidden");
+            tabs[0].classList.add("active");
+            tabs[1].classList.remove("active");
+        } else {
+            register.classList.remove("hidden");
+            login.classList.add("hidden");
+            tabs[1].classList.add("active");
+            tabs[0].classList.remove("active");
+        }
+    }
+
+    // Select an offer and move to enquiry section
+    function selectOffer(product) {
+        document.getElementById("productSelect").value = product;
+        document.getElementById("enquiry")
+            .scrollIntoView({ behavior: "smooth" });
+    }
+    // ML Prediction connection
+    const predictionForm =
+        document.getElementById("predictionForm");
+    predictionForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const formData = new FormData(predictionForm);
+        const customer = {};
+        const numericFields = [
+            "age",
+            "campaign",
+            "pdays",
+            "previous",
+            "emp.var.rate",
+            "cons.price.idx",
+            "cons.conf.idx",
+            "euribor3m",
+            "nr.employed"
+        ];
+        for (const [key, value] of formData.entries()) {
+            customer[key] = numericFields.includes(key)
+                ? Number(value)
+                : value;
+        }
+        const resultBox =
+            document.getElementById("predictionResult");
+        resultBox.innerHTML =
+            '<div class="result-box">Generating prediction...</div>';
+        try {
+            const response = await fetch(
+                "{{ url_for('predict') }}",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(customer)
+                }
+            );
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || "Prediction failed");
+            }
+            resultBox.innerHTML = `
+                <div class="result-box">
+                    <h3>Prediction Result</h3>
+                    <p>
+                        Term Deposit Subscription:
+                        <strong>${result.prediction}</strong>
+                    </p>
+                    <p>
+                        Probability of Yes:
+                        <strong>${result.yes_probability}%</strong>
+                    </p>
+                    <p>
+                        Probability of No:
+                        <strong>${result.no_probability}%</strong>
+                    </p>
+                    <p>
+                        Model: Random Forest Classifier
+                    </p>
+                    <small>
+                        This is a model estimate, not a
+                        guaranteed customer decision.
+                    </small>
+                </div>
+            `;
+        } catch (error) {
+            resultBox.innerHTML = `
+                <div class="notice error">
+                    ${error.message}
+                </div>
+            `;
+        }
+    });
+</script>
+</body>
+</html>
